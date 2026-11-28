@@ -41,16 +41,16 @@ The pipeline generates camera rays, samples 3D points along each ray, and encode
 
 ```bash
 git clone https://github.com/Ghady-Abboud/NeRF.git
-cd NeRF/nerf
+cd NeRF
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Download the synthetic Blender dataset linked in the [original NeRF repository](https://github.com/bmild/nerf#downloading-the-data), and place the extracted Lego scene in `nerf/lego/`:
+Download the synthetic Blender dataset linked in the [original NeRF repository](https://github.com/bmild/nerf#downloading-the-data), and place the extracted Lego scene in `lego/`:
 
 ```text
-nerf/lego/
+lego/
 ├── train/
 ├── val/
 ├── test/
@@ -59,7 +59,7 @@ nerf/lego/
 └── transforms_test.json
 ```
 
-The dataset, virtual environment, and generated outputs are excluded from version control. Trained checkpoints are not included. Commands below run from `nerf/` with the environment activated. CUDA is used when available; full training is computationally expensive.
+The dataset, virtual environment, and generated outputs are excluded from version control. Trained checkpoints are not included. Commands below run from the repository root with the environment activated. CUDA is used when available; full training is computationally expensive.
 
 ## Train
 
@@ -98,21 +98,14 @@ This saves PNG frames, camera poses, and a looping `orbit.gif`. Use `--elevation
 
 | File | Purpose |
 | --- | --- |
-| `nerf/nerf.py` | Training, checkpointing, evaluation, and orbit rendering |
-| `nerf/Nerf.py` | Coarse and fine network architecture |
-| `nerf/DataLoader.py` | Images, camera poses, and resizing |
-| `nerf/RayGenerator.py` | Camera ray generation |
-| `nerf/PositionalEncoder.py` | Sinusoidal position and direction encoding |
-| `nerf/StratifiedSampler.py` | Initial sampling along rays |
-| `nerf/HierarchicalSampler.py` | Importance sampling from coarse rendering weights |
-| `nerf/VolumeRenderer.py` | Differentiable color and density compositing |
-| `nerf/tests/` | Sampling, rendering, and pipeline tests |
-
-Run the tests from `nerf/`:
-
-```bash
-python -m unittest discover -s tests -v
-```
+| `nerf.py` | Training, checkpointing, evaluation, and orbit rendering |
+| `Nerf.py` | Coarse and fine network architecture |
+| `DataLoader.py` | Images, camera poses, and resizing |
+| `RayGenerator.py` | Camera ray generation |
+| `PositionalEncoder.py` | Sinusoidal position and direction encoding |
+| `StratifiedSampler.py` | Initial sampling along rays |
+| `HierarchicalSampler.py` | Importance sampling from coarse rendering weights |
+| `VolumeRenderer.py` | Differentiable color and density compositing |
 
 ## References and attribution
 

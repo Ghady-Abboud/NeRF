@@ -3,10 +3,9 @@
 venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
 
 # Local datasets and training artifacts
-/nerf/lego/
+/lego/
 outputs/
 *.pt
 *.pth
