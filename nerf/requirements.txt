@@ -1,0 +1,6 @@
+numpy
+Pillow
+torch>=2.6
+matplotlib
+scikit-image>=0.19
+lpips==0.1.4
