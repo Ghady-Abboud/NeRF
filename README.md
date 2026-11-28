@@ -1,6 +1,6 @@
 # NeRF: Novel View Synthesis
 
-A PyTorch re-implementation of Neural Radiance Fields (NeRF) for my CS 583 final project at Drexel University. This project reconstructs the synthetic Lego scene from RGB images and camera poses, then renders it from new viewpoints.
+A PyTorch re-implementation of Neural Radiance Fields (NeRF). This project reconstructs the synthetic Lego scene from RGB images and camera poses, then renders it from new viewpoints.
 
 ![Novel views of the Lego scene rendered by the trained NeRF](assets/orbit.gif)
 
